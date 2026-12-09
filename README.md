@@ -1,6 +1,6 @@
 # Páginas — Demonstrações Root Hardware
 
-10 landing pages de demonstração (front-end apenas, HTML/CSS/JS estático) para a Root Hardware usar como portfólio de prospecção. Cada pasta é um site independente e autocontido, pronto para abrir direto no navegador ou publicar em qualquer hospedagem estática.
+11 landing pages de demonstração (front-end apenas, HTML/CSS/JS estático) para a Root Hardware usar como portfólio de prospecção. Cada pasta é um site independente e autocontido, pronto para abrir direto no navegador ou publicar em qualquer hospedagem estática.
 
 ### Leva 1 — brief original (arquivo único)
 
@@ -22,10 +22,16 @@
 | `vista-urbana/` | Imobiliária | Escuro, dourado/marinho, sofisticado | Skyline wireframe de prédios |
 | `marchetti-advocacia/` | Escritório de advocacia | Escuro, dourado/bordô, sóbrio | Colunas clássicas em wireframe giratório |
 
+### Extra — demo sob medida
+
+| Pasta | Negócio | Estilo | Cena 3D |
+|---|---|---|---|
+| `aurora-semijoias/` | Joalheria / Semijoias | Claro, dourado/creme, elegante e fluido | Campo de gemas 3D flutuantes (octaedros/icosaedros/tetraedros) com poeira dourada |
+
 ## Stack
 - HTML/CSS/JS puro, sem build step, sem dependências de back-end
 - Animações com **GSAP + ScrollTrigger** (CDN) em todos os sites
-- **three.js** (CDN) na Oficina Ponto Certo (leva 1) e em todos os 5 sites da leva 2
+- **three.js** (CDN) na Oficina Ponto Certo (leva 1), nos 5 sites da leva 2 e na Aurora Semijoias
 - Imagens via Unsplash (hotlink direto)
 - Responsivo mobile-first (tráfego majoritariamente de Instagram)
 - CTA de WhatsApp em todos os botões — link genérico `https://wa.me/5500000000000`, trocar pelo número real do cliente antes de enviar
