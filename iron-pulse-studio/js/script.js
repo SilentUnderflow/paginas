@@ -22,14 +22,14 @@ document.querySelectorAll('.reveal').forEach((el) => {
 });
 
 // hero content plays immediately (not scroll-triggered)
+gsap.set('.hero-title .line, .hero .eyebrow, .hero-sub, .hero-actions, .scroll-cue', { opacity: 0, y: 24 });
+
 gsap.timeline()
   .to('.hero .eyebrow', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' })
   .to('.hero-title .line', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .12 }, '-=.5')
   .to('.hero-sub', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, '-=.5')
   .to('.hero-actions', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, '-=.5')
   .to('.scroll-cue', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, '-=.4');
-
-gsap.set('.hero-title .line, .hero .eyebrow, .hero-sub, .hero-actions, .scroll-cue', { opacity: 0, y: 24 });
 
 // ---------- Count-up stats ----------
 document.querySelectorAll('.stat strong').forEach((el) => {
