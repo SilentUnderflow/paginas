@@ -110,11 +110,16 @@
   .services{background:var(--bg-alt);}
   .service-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
   .service-card{
-    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px 28px;
-    position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    position:relative;transition:transform .35s ease,border-color .35s ease;
   }
   .service-card:hover{transform:translateY(-8px);border-color:var(--amber);}
-  .service-card .icon{width:48px;height:48px;color:var(--amber);margin-bottom:22px;}
+  .service-card .img-wrap{aspect-ratio:4/3;overflow:hidden;position:relative;}
+  .service-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .service-card:hover .img-wrap img{transform:scale(1.08);}
+  .service-card .img-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(27,27,32,.85));}
+  .service-card .icon{position:absolute;bottom:12px;left:16px;width:34px;height:34px;color:var(--amber-bright);z-index:2;}
+  .service-card .body{padding:26px 24px 30px;}
   .service-card h3{font-size:1.5rem;margin-bottom:8px;}
   .service-card .price{font-family:'Bebas Neue';font-size:2.3rem;color:var(--amber-bright);margin-top:18px;}
   .service-card .price span{font-size:.9rem;color:var(--muted);font-family:'Poppins';}
@@ -243,28 +248,48 @@
     </div>
     <div class="service-grid">
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="m8.6 10.4 7-4M8.6 13.6l7 4"/></svg>
-        <h3>Corte</h3>
-        <p style="color:var(--muted);">Corte clássico ou degradê, finalizado na régua.</p>
-        <div class="price">R$35<span>/sessão</span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=700&auto=format&fit=crop" alt="Corte de cabelo masculino">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="m8.6 10.4 7-4M8.6 13.6l7 4"/></svg>
+        </div>
+        <div class="body">
+          <h3>Corte</h3>
+          <p style="color:var(--muted);">Corte clássico ou degradê, finalizado na régua.</p>
+          <div class="price">R$35<span>/sessão</span></div>
+        </div>
       </div>
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c2-6 6-9 8-9s6 3 8 9c-2 3-5 5-8 5s-6-2-8-5Z"/></svg>
-        <h3>Barba</h3>
-        <p style="color:var(--muted);">Modelagem, toalha quente e navalha.</p>
-        <div class="price">R$25<span>/sessão</span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1584316712724-f5d4b188fee2?q=80&w=700&auto=format&fit=crop" alt="Barba sendo modelada">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c2-6 6-9 8-9s6 3 8 9c-2 3-5 5-8 5s-6-2-8-5Z"/></svg>
+        </div>
+        <div class="body">
+          <h3>Barba</h3>
+          <p style="color:var(--muted);">Modelagem, toalha quente e navalha.</p>
+          <div class="price">R$25<span>/sessão</span></div>
+        </div>
       </div>
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M4 12h16"/></svg>
-        <h3>Corte + Barba</h3>
-        <p style="color:var(--muted);">O combo completo para fechar o visual.</p>
-        <div class="price">R$50<span>/sessão</span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=700&auto=format&fit=crop" alt="Corte e barba combo">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M4 12h16"/></svg>
+        </div>
+        <div class="body">
+          <h3>Corte + Barba</h3>
+          <p style="color:var(--muted);">O combo completo para fechar o visual.</p>
+          <div class="price">R$50<span>/sessão</span></div>
+        </div>
       </div>
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
-        <h3>Sobrancelha</h3>
-        <p style="color:var(--muted);">Design e alinhamento na navalha.</p>
-        <div class="price">R$15<span>/sessão</span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?q=80&w=700&auto=format&fit=crop" alt="Design de sobrancelha masculina">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        </div>
+        <div class="body">
+          <h3>Sobrancelha</h3>
+          <p style="color:var(--muted);">Design e alinhamento na navalha.</p>
+          <div class="price">R$15<span>/sessão</span></div>
+        </div>
       </div>
     </div>
   </div>

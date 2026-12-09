@@ -71,7 +71,12 @@
     background:linear-gradient(180deg, rgba(26,17,9,.88), rgba(26,17,9,.97)),
       url('https://images.unsplash.com/photo-1586816001966-79b736744398?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
   }
-  .combo-card{max-width:520px;margin:0 auto;background:var(--card);border:2px dashed var(--yellow);border-radius:20px;padding:44px 30px;}
+  .combo-card{max-width:860px;margin:0 auto;background:var(--card);border:2px dashed var(--yellow);border-radius:20px;padding:0;overflow:hidden;display:grid;grid-template-columns:1fr;text-align:left;}
+  @media(min-width:760px){.combo-card{grid-template-columns:1fr 1.1fr;text-align:left;}}
+  .combo-card .combo-img{aspect-ratio:4/3;overflow:hidden;}
+  .combo-card .combo-img img{width:100%;height:100%;object-fit:cover;}
+  .combo-card .combo-body{padding:40px 34px;text-align:left;}
+  @media(max-width:759px){.combo-card .combo-body{text-align:center;}}
   .combo-card .eyebrow{display:block;margin-bottom:10px;}
   .combo-card h3{font-size:2rem;margin-bottom:14px;}
   .combo-card .price{font-family:'Anton';font-size:3rem;color:var(--yellow);margin:16px 0;}
@@ -176,11 +181,14 @@
 <section class="combo" id="combo">
   <div class="container">
     <div class="combo-card reveal">
-      <span class="eyebrow">Combo da semana</span>
-      <h3>Duplo + Batata + Refri</h3>
-      <div class="price"><span class="old-price">R$50</span>R$39</div>
-      <p>Só essa semana — peça pelo WhatsApp e garanta o combo completo.</p>
-      <a class="btn" href="https://wa.me/5500000000000?text=Quero%20o%20Combo%20da%20Semana%20do%20Burguer%20da%20Pra%C3%A7a" target="_blank" rel="noopener">Quero o combo</a>
+      <div class="combo-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=800&auto=format&fit=crop" alt="Combo da semana"></div>
+      <div class="combo-body">
+        <span class="eyebrow">Combo da semana</span>
+        <h3>Duplo + Batata + Refri</h3>
+        <div class="price"><span class="old-price">R$50</span>R$39</div>
+        <p>Só essa semana — peça pelo WhatsApp e garanta o combo completo.</p>
+        <a class="btn" href="https://wa.me/5500000000000?text=Quero%20o%20Combo%20da%20Semana%20do%20Burguer%20da%20Pra%C3%A7a" target="_blank" rel="noopener">Quero o combo</a>
+      </div>
     </div>
   </div>
 </section>

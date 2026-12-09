@@ -60,9 +60,14 @@
 
   .services{background:var(--bg-alt);}
   .service-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
-  .service-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px 26px;transition:transform .35s ease, border-color .35s ease;}
+  .service-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .35s ease, border-color .35s ease;}
   .service-card:hover{transform:translateY(-8px);border-color:var(--orange);}
-  .service-card .icon{width:42px;height:42px;color:var(--blue-bright);margin-bottom:18px;}
+  .service-card .img-wrap{aspect-ratio:4/3;overflow:hidden;position:relative;}
+  .service-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.9) contrast(1.05);}
+  .service-card:hover .img-wrap img{transform:scale(1.08);}
+  .service-card .img-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(26,38,48,.9));}
+  .service-card .icon{position:absolute;bottom:12px;left:16px;width:34px;height:34px;color:var(--orange);z-index:2;margin-bottom:0;}
+  .service-card .body{padding:26px 24px 30px;}
   .service-card h3{font-size:1.15rem;margin-bottom:8px;text-transform:none;}
   .service-card .price{font-family:'Oswald';color:var(--orange);font-size:1.7rem;margin-top:14px;text-transform:none;}
   .service-card .price span{font-size:.75rem;color:var(--muted);text-transform:uppercase;}
@@ -159,24 +164,32 @@
     </div>
     <div class="service-grid">
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4zM8 6V3h8v3"/></svg>
-        <h3>Troca de óleo</h3>
-        <div class="price">a partir de R$120<span></span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1632823471565-1ecdf7c0d5a4?q=80&w=600&auto=format&fit=crop" alt="Troca de óleo do motor">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4zM8 6V3h8v3"/></svg>
+        </div>
+        <div class="body"><h3>Troca de óleo</h3><div class="price">a partir de R$120<span></span></div></div>
       </div>
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-        <h3>Freios</h3>
-        <div class="price">a partir de R$180<span></span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=600&auto=format&fit=crop" alt="Serviço de freios">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="body"><h3>Freios</h3><div class="price">a partir de R$180<span></span></div></div>
       </div>
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
-        <h3>Revisão completa</h3>
-        <div class="price">a partir de R$350<span></span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1632823471565-1ecdf7c0d5a4?q=80&w=600&auto=format&fit=crop" alt="Revisão completa do veículo">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        </div>
+        <div class="body"><h3>Revisão completa</h3><div class="price">a partir de R$350<span></span></div></div>
       </div>
       <div class="service-card reveal">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg>
-        <h3>Alinhamento</h3>
-        <div class="price">R$80<span></span></div>
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=600&auto=format&fit=crop" alt="Alinhamento e balanceamento">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg>
+        </div>
+        <div class="body"><h3>Alinhamento</h3><div class="price">R$80<span></span></div></div>
       </div>
     </div>
   </div>
