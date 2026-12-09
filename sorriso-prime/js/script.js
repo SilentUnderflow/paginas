@@ -30,7 +30,8 @@ function simpleNoise(x, y, z, t) {
   return Math.sin(x * 1.6 + t) * Math.cos(y * 1.3 + t * .8) * Math.sin(z * 1.1 + t * .6);
 }
 
-function buildOrganicSphere(canvasId, radius, color, wireOpacity) {
+function buildOrganicSphere(canvasId, radius, color, wireOpacity, xOffset) {
+  xOffset = xOffset || 0;
   const canvas = document.getElementById(canvasId);
   if (!canvas || typeof THREE === 'undefined') return;
 
@@ -46,7 +47,10 @@ function buildOrganicSphere(canvasId, radius, color, wireOpacity) {
 
   const material = new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: wireOpacity });
   const mesh = new THREE.Mesh(geometry, material);
-  scene.add(mesh);
+  const sceneGroup = new THREE.Group();
+  sceneGroup.position.x = xOffset;
+  sceneGroup.add(mesh);
+  scene.add(sceneGroup);
 
   // soft glow particles around the sphere
   const particleGeo = new THREE.BufferGeometry();
@@ -63,7 +67,7 @@ function buildOrganicSphere(canvasId, radius, color, wireOpacity) {
   particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   const particleMat = new THREE.PointsMaterial({ color, size: radius * 0.012, transparent: true, opacity: wireOpacity * 0.8, blending: THREE.AdditiveBlending, depthWrite: false });
   const particles = new THREE.Points(particleGeo, particleMat);
-  scene.add(particles);
+  sceneGroup.add(particles);
 
   let mouseX = 0, mouseY = 0;
   window.addEventListener('mousemove', (e) => {
@@ -108,5 +112,5 @@ function buildOrganicSphere(canvasId, radius, color, wireOpacity) {
   if (!reduceMotion) animate(); else renderer.render(scene, camera);
 }
 
-buildOrganicSphere('heroCanvas', 12, 0x0f7c6c, 0.5);
-buildOrganicSphere('ctaCanvas', 14, 0xffffff, 0.35);
+buildOrganicSphere('heroCanvas', 12, 0x0f7c6c, 0.45, 15);
+buildOrganicSphere('ctaCanvas', 14, 0xffffff, 0.35, 0);

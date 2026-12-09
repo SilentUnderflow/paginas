@@ -64,7 +64,7 @@ function buildPawField(canvasId, count, colors) {
   const paws = [];
   for (let i = 0; i < count; i++) {
     const color = colors[i % colors.length];
-    const scale = 1.4 + Math.random() * 2.4;
+    const scale = 1.1 + Math.random() * 1.6;
     const paw = makePaw(scale, color);
     paw.position.set((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 50, (Math.random() - 0.5) * 30 - 10);
     paw.rotation.z = Math.random() * Math.PI * 2;
@@ -106,5 +106,5 @@ function buildPawField(canvasId, count, colors) {
   if (!reduceMotion) animate(); else renderer.render(scene, camera);
 }
 
-buildPawField('heroCanvas', 16, [0xff8a3d, 0x2bb0a7, 0xffc078]);
-buildPawField('ctaCanvas', 10, [0xffffff, 0xffe0c2]);
+buildPawField('heroCanvas', 13, [0xff8a3d, 0x2bb0a7, 0xffc078]);
+buildPawField('ctaCanvas', 9, [0xffffff, 0xffe0c2]);

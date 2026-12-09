@@ -26,7 +26,8 @@ document.querySelectorAll('.stat strong').forEach((el) => {
 // ---------- three.js elegant wireframe columns ----------
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function buildColumns(canvasId, columnCount, color, opacity, spread) {
+function buildColumns(canvasId, columnCount, color, opacity, spread, xOffset) {
+  xOffset = xOffset || 0;
   const canvas = document.getElementById(canvasId);
   if (!canvas || typeof THREE === 'undefined') return;
 
@@ -46,9 +47,10 @@ function buildColumns(canvasId, columnCount, color, opacity, spread) {
     const edges = new THREE.EdgesGeometry(geo);
     const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: opacity * (0.45 + Math.random() * 0.55) });
     const column = new THREE.LineSegments(edges, mat);
-    const angle = (i / columnCount) * Math.PI * 2;
+    // spread columns across a half-circle facing the camera, kept to the right of center
+    const angle = -Math.PI / 2 + (i / Math.max(columnCount - 1, 1)) * Math.PI;
     const r = spread * (0.5 + Math.random() * 0.6);
-    column.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r - spread * 0.3);
+    column.position.set(xOffset + Math.cos(angle) * r * 0.55, 0, Math.sin(angle) * r - spread * 0.3);
     group.add(column);
   }
   scene.add(group);
@@ -97,5 +99,5 @@ function buildColumns(canvasId, columnCount, color, opacity, spread) {
   if (!reduceMotion) animate(); else renderer.render(scene, camera);
 }
 
-buildColumns('heroCanvas', 9, 0xbfa05a, 0.6, 32);
-buildColumns('ctaCanvas', 7, 0xd9bf7e, 0.4, 24);
+buildColumns('heroCanvas', 9, 0xbfa05a, 0.6, 32, 16);
+buildColumns('ctaCanvas', 7, 0xd9bf7e, 0.4, 24, 0);
