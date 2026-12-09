@@ -1,7 +1,8 @@
 // ===== Aurora Semijoias — three.js floating gems hero =====
 
-function buildGemField(canvasId, gemCount, colors, xOffset) {
+function buildGemField(canvasId, gemCount, colors, xOffset, avoidY) {
   xOffset = xOffset || 0;
+  avoidY = avoidY || 0;
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
 
@@ -53,7 +54,12 @@ function buildGemField(canvasId, gemCount, colors, xOffset) {
 
     const radius = 10 + Math.random() * 20;
     const theta = Math.random() * Math.PI * 2;
-    const y = (Math.random() - 0.5) * 24;
+    let y = (Math.random() - 0.5) * 24;
+    if (avoidY > 0) {
+      // Push gems away from the vertical center band so they clear single-line centered text
+      const sign = y >= 0 ? 1 : -1;
+      y = sign * (avoidY + Math.abs(y));
+    }
     mesh.position.set(Math.cos(theta) * radius, y, Math.sin(theta) * radius - 6);
     mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
 
@@ -126,8 +132,8 @@ function buildGemField(canvasId, gemCount, colors, xOffset) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  buildGemField('heroCanvas', 22, [0xd9b65f, 0xb8923f, 0xf4e2b8, 0xffffff], 16);
-  buildGemField('ctaCanvas', 16, [0xd9b65f, 0xb8923f, 0xf4e2b8], 0);
+  buildGemField('heroCanvas', 22, [0xd9b65f, 0xb8923f, 0xf4e2b8, 0xffffff], 16, 0);
+  buildGemField('ctaCanvas', 16, [0xd9b65f, 0xb8923f, 0xf4e2b8], 0, 7);
 
   gsap.registerPlugin(ScrollTrigger);
 
