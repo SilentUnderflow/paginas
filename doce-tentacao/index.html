@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doce Tentação | Bolos e doces que marcam o seu momento</title>
+<meta name="description" content="Doce Tentação — confeitaria artesanal. Encomende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8f6; --bg-alt:#fff1ed; --card:#fff;
+    --pink:#e78aa0; --brown:#8a5a44; --brown-deep:#6b4530;
+    --text:#4a2f27; --muted:#9c7c71; --line:#f3dcd3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  h1,h2,.script{font-family:'Pacifico',cursive;font-weight:400;}
+  h3{font-family:'Poppins',sans-serif;font-weight:600;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:min(1140px,92%);margin-inline:auto;}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--pink),#d96a86);color:#fff;font-weight:600;padding:16px 34px;border-radius:40px;font-size:.92rem;box-shadow:0 14px 30px -10px rgba(231,138,160,.5);border:none;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px -10px rgba(231,138,160,.65);}
+  .btn svg{width:19px;height:19px;}
+  .eyebrow{color:var(--brown);text-transform:uppercase;letter-spacing:3px;font-size:.72rem;font-weight:700;}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:background .35s ease, box-shadow .35s ease, padding .35s ease;}
+  header.scrolled{background:rgba(255,248,246,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px -18px rgba(0,0,0,.18);padding:12px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Pacifico',cursive;font-size:1.5rem;color:var(--pink);}
+  .nav-links{display:none;gap:30px;font-size:.88rem;font-weight:500;}
+  @media(min-width:900px){.nav-links{display:flex;}}
+  .nav-cta{display:none;}
+  @media(min-width:900px){.nav-cta{display:inline-flex;padding:11px 22px;font-size:.78rem;}}
+  .burger{display:flex;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:26px;height:2px;background:var(--brown);}
+  @media(min-width:900px){.burger{display:none;}}
+  .mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;font-size:1.5rem;font-family:'Pacifico';transform:translateY(-100%);transition:transform .4s ease;}
+  .mobile-menu.open{transform:translateY(0);}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative;
+    background:linear-gradient(120deg, rgba(255,248,246,.96) 42%, rgba(255,248,246,.5)),
+      url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1600&auto=format&fit=crop') right/cover;
+  }
+  .hero-content{position:relative;z-index:2;max-width:580px;}
+  .hero h1{font-size:clamp(2.4rem,6.5vw,4rem);line-height:1.15;margin:18px 0 22px;color:var(--brown-deep);}
+  .hero h1 .word{display:inline-block;overflow:hidden;}
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:440px;margin-bottom:34px;line-height:1.7;}
+  .sprinkle{position:absolute;border-radius:50%;opacity:.55;}
+
+  section{padding:110px 0;position:relative;}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 60px;}
+  .section-head h2{font-size:clamp(2rem,5vw,3rem);margin-top:12px;color:var(--brown-deep);}
+  .section-head p{color:var(--muted);margin-top:14px;}
+
+  .catalog{background:var(--bg-alt);}
+  .catalog-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+  .catalog-card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .35s ease, box-shadow .35s ease;}
+  .catalog-card:hover{transform:translateY(-8px);box-shadow:0 24px 40px -20px rgba(138,90,68,.3);}
+  .catalog-card .img-wrap{aspect-ratio:1/1;overflow:hidden;}
+  .catalog-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .catalog-card:hover img{transform:scale(1.08);}
+  .catalog-card .info{padding:20px;}
+  .catalog-card h3{font-size:1.05rem;margin-bottom:6px;}
+  .catalog-card .price{font-family:'Pacifico';color:var(--pink);font-size:1.3rem;}
+
+  .orders{background:var(--bg);}
+  .orders-wrap{display:grid;gap:50px;align-items:center;}
+  @media(min-width:900px){.orders-wrap{grid-template-columns:1fr 1fr;}}
+  .orders-img{border-radius:20px;overflow:hidden;aspect-ratio:4/5;}
+  .orders-img img{width:100%;height:100%;object-fit:cover;}
+  .orders-text h2{color:var(--brown-deep);font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:18px;}
+  .orders-text p{color:var(--muted);margin-bottom:14px;line-height:1.7;}
+  .orders-text ul{list-style:none;margin:20px 0 30px;}
+  .orders-text ul li{display:flex;gap:10px;align-items:center;margin-bottom:10px;color:var(--text);}
+  .orders-text ul li svg{width:18px;height:18px;color:var(--pink);flex-shrink:0;}
+
+  .gallery{background:var(--bg-alt);}
+  .gallery-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);}
+  @media(min-width:700px){.gallery-grid{grid-template-columns:repeat(4,1fr);}}
+  .gallery-grid figure{border-radius:14px;overflow:hidden;aspect-ratio:3/4;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.08);}
+
+  .testi-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));}
+  .testi-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;}
+  .stars{color:var(--pink);margin-bottom:14px;letter-spacing:3px;}
+  .testi-card p{color:#6b4e44;line-height:1.7;margin-bottom:18px;font-style:italic;}
+  .testi-author{display:flex;align-items:center;gap:12px;}
+  .testi-author img{width:42px;height:42px;border-radius:50%;object-fit:cover;}
+  .testi-author span{display:block;color:var(--muted);font-size:.76rem;}
+
+  .deadline{background:var(--brown-deep);color:#fff6e4;text-align:center;}
+  .deadline h3{font-size:1.5rem;margin-bottom:10px;}
+  .deadline p{opacity:.85;}
+
+  .final-cta{text-align:center;}
+  .final-cta h2{color:var(--brown-deep);font-size:clamp(2rem,5.5vw,3.4rem);margin-bottom:16px;}
+  .final-cta p{color:var(--muted);max-width:460px;margin:0 auto 34px;}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);background:var(--bg-alt);}
+  footer a{color:var(--pink);}
+
+  .whatsapp-float{position:fixed;bottom:22px;right:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);animation:pulse 2.4s infinite;}
+  .whatsapp-float svg{width:28px;height:28px;color:#fff;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+  .reveal{opacity:0;transform:translateY(40px);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Doce Tentação</a>
+      <div class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#encomendas">Encomendas</a>
+        <a href="#galeria">Galeria</a>
+      </div>
+      <a class="btn nav-cta" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Doce%20Tenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Encomendar</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#catalogo" class="mlink">Catálogo</a>
+  <a href="#encomendas" class="mlink">Encomendas</a>
+  <a href="#galeria" class="mlink">Galeria</a>
+  <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Doce%20Tenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Encomendar no WhatsApp</a>
+</div>
+
+<section class="hero" id="sprinkleHost">
+  <div class="container hero-content">
+    <span class="eyebrow">Doce Tentação</span>
+    <h1><span class="word">Bolos e doces</span><br><span class="word">que marcam o</span><br><span class="word">seu momento</span></h1>
+    <p>Confeitaria artesanal feita com carinho para festas, casamentos e aquele mimo do dia a dia.</p>
+    <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Doce%20Tenta%C3%A7%C3%A3o." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.73 13.4L3 21l3.72-1.28a8.87 8.87 0 0 0 5.33 1.76 8.94 8.94 0 0 0 7.55-13.16Z"/></svg>
+      Fazer encomenda
+    </a>
+  </div>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Catálogo</span>
+      <h2 class="reveal">Doces de dar água na boca</h2>
+    </div>
+    <div class="catalog-grid">
+      <div class="catalog-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?q=80&w=600&auto=format&fit=crop" alt="Bolo de festa"></div>
+        <div class="info"><h3>Bolo de festa</h3><div class="price">a partir de R$120/kg</div></div>
+      </div>
+      <div class="catalog-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=600&auto=format&fit=crop" alt="Docinhos"></div>
+        <div class="info"><h3>Docinhos</h3><div class="price">R$120 o cento</div></div>
+      </div>
+      <div class="catalog-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" alt="Brownies"></div>
+        <div class="info"><h3>Brownies</h3><div class="price">R$8 un.</div></div>
+      </div>
+      <div class="catalog-card reveal">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?q=80&w=600&auto=format&fit=crop" alt="Kit festa"></div>
+        <div class="info"><h3>Kit festa</h3><div class="price">R$250</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="orders" id="encomendas">
+  <div class="container orders-wrap">
+    <div class="orders-img reveal">
+      <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=1000&auto=format&fit=crop" alt="Bolo de casamento">
+    </div>
+    <div class="orders-text reveal">
+      <span class="eyebrow">Encomendas</span>
+      <h2>Para festas e casamentos</h2>
+      <p>Criamos o bolo e a mesa de doces perfeitos para o seu grande dia, com direito a degustação e personalização completa.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Prazo mínimo de 3 dias</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Retirada ou entrega combinada</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Sabores e recheios personalizados</li>
+      </ul>
+      <a class="btn" href="https://wa.me/5500000000000?text=Quero%20encomendar%20um%20bolo%20de%20festa%20na%20Doce%20Tenta%C3%A7%C3%A3o" target="_blank" rel="noopener">Fazer orçamento</a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Galeria</span>
+      <h2 class="reveal">Doces que contam histórias</h2>
+    </div>
+    <div class="gallery-grid">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=80&w=600&auto=format&fit=crop" alt="Doce 1"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=600&auto=format&fit=crop" alt="Doce 2"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=600&auto=format&fit=crop" alt="Doce 3"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=600&auto=format&fit=crop" alt="Doce 4"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Depoimentos</span>
+      <h2 class="reveal">Clientes que viraram fãs</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"O bolo do casamento da minha filha ficou simplesmente perfeito, tanto visual quanto sabor."</p><div class="testi-author"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop"><div><b>Sandra Oliveira</b><span>Cliente desde 2023</span></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"Os docinhos sumiram em minutos na festa. Encomendo sempre para os eventos da família."</p><div class="testi-author"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=100&auto=format&fit=crop"><div><b>Marcos Vinícius</b><span>Cliente fiel</span></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"Atendimento super atencioso e os brownies são surreais. Recomendo de olhos fechados."</p><div class="testi-author"><img src="https://images.unsplash.com/photo-1534751516642-a1af1ef26a4c?q=80&w=100&auto=format&fit=crop"><div><b>Renata Souza</b><span>Cliente recorrente</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="deadline">
+  <div class="container reveal">
+    <h3>Prazo de encomenda: mínimo 3 dias</h3>
+    <p>Retirada no local ou entrega combinada — fale com a gente para verificar disponibilidade.</p>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <span class="eyebrow">Bateu a vontade de doce?</span>
+    <h2 class="reveal">Encomende o seu<br>agora mesmo</h2>
+    <p>Fale com a gente pelo WhatsApp e monte o doce perfeito para sua ocasião.</p>
+    <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Doce%20Tenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Encomendar agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Doce Tentação &copy; 2026 — Todos os direitos reservados · Site criado por <a href="#">Root Hardware</a></div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Doce%20Tenta%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.73 13.4L3 21l3.72-1.28a8.87 8.87 0 0 0 5.33 1.76 8.94 8.94 0 0 0 7.55-13.16Z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  document.querySelectorAll('.mlink, .mobile-menu .btn').forEach(el=> el.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+  gsap.set('.hero h1 .word', {yPercent:120});
+  gsap.to('.hero h1 .word', {yPercent:0, duration:1, ease:'power4.out', stagger:.14, delay:.2});
+  gsap.from('.hero p, .hero .btn', {opacity:0, y:24, duration:1, stagger:.15, delay:.8, ease:'power2.out'});
+
+  gsap.utils.toArray('.reveal').forEach((el)=>{
+    gsap.fromTo(el, {opacity:0, y:40}, {opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+  });
+  ['.catalog-grid .catalog-card','.testi-grid .testi-card','.gallery-grid figure'].forEach(sel=>{
+    gsap.utils.toArray(sel).forEach((el,i)=>{
+      gsap.fromTo(el, {opacity:0,y:50}, {opacity:1,y:0,duration:.8,delay:i*0.08,ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%'}});
+    });
+  });
+
+  // sprinkles in hero
+  const colors = ['#e78aa0','#f6d365','#8a5a44','#c9a9ff','#9fd8cb'];
+  const host = document.getElementById('sprinkleHost');
+  for(let i=0;i<22;i++){
+    const s = document.createElement('div');
+    s.className='sprinkle';
+    const size = 5 + Math.random()*8;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.background = colors[i % colors.length];
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    host.appendChild(s);
+    gsap.to(s, {
+      y:'+='+(30+Math.random()*50),
+      x:'+='+(Math.random()*30-15),
+      rotation: Math.random()*360,
+      duration: 5+Math.random()*5,
+      repeat:-1, yoyo:true, ease:'sine.inOut'
+    });
+  }
+</script>
+</body>
+</html>

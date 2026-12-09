@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Corte Certo | Corte, Barba e Estilo</title>
+<meta name="description" content="Barbearia Corte Certo — corte, barba e estilo no mesmo lugar. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0e;
+    --bg-alt:#15151a;
+    --card:#1b1b20;
+    --amber:#d9a441;
+    --amber-bright:#f3c96b;
+    --text:#f2f1ee;
+    --muted:#9a968e;
+    --line:#2a2a30;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:min(1140px,92%);margin-inline:auto;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--amber),var(--amber-bright));
+    color:#141414;font-weight:700;padding:16px 34px;border-radius:4px;
+    font-size:.95rem;letter-spacing:.5px;text-transform:uppercase;
+    box-shadow:0 10px 30px -10px rgba(217,164,65,.5);
+    border:none;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px -10px rgba(217,164,65,.65);}
+  .btn svg{width:20px;height:20px;}
+  .eyebrow{
+    color:var(--amber);text-transform:uppercase;letter-spacing:4px;font-size:.75rem;font-weight:600;
+  }
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:18px 0;
+    background:rgba(12,12,14,0);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  header.scrolled{background:rgba(12,12,14,.9);backdrop-filter:blur(10px);box-shadow:0 10px 30px -15px rgba(0,0,0,.6);padding:12px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;}
+  .logo span{color:var(--amber);}
+  .nav-links{display:flex;gap:34px;font-size:.9rem;font-weight:500;}
+  .nav-links a{opacity:.85;position:relative;}
+  .nav-links a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--amber);transition:width .3s ease;}
+  .nav-links a:hover:after{width:100%;}
+  .nav-cta{display:none;}
+  @media(min-width:860px){.nav-cta{display:inline-flex;padding:10px 20px;font-size:.78rem;}}
+  .burger{display:flex;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:26px;height:2px;background:var(--text);}
+  @media(min-width:860px){.burger{display:none;}}
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:28px;font-size:1.4rem;font-family:'Bebas Neue';letter-spacing:2px;
+    transform:translateY(-100%);transition:transform .4s ease;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;position:relative;display:flex;align-items:center;
+    padding-top:110px;
+    background:
+      linear-gradient(180deg, rgba(12,12,14,.3), rgba(12,12,14,.95) 85%),
+      url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
+  }
+  .hero:before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%, rgba(217,164,65,.18), transparent 55%);
+    pointer-events:none;
+  }
+  .hero-content{position:relative;z-index:2;max-width:640px;}
+  .hero h1{font-size:clamp(3rem,9vw,5.6rem);line-height:.95;margin:18px 0 22px;}
+  .hero h1 .word{display:inline-block;overflow:hidden;}
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:460px;margin-bottom:34px;}
+  .hero-stats{display:flex;gap:40px;margin-top:56px;}
+  .hero-stats div{display:flex;flex-direction:column;}
+  .hero-stats b{font-family:'Bebas Neue';font-size:2.1rem;color:var(--amber-bright);}
+  .hero-stats span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:1px;}
+  .razor-line{
+    position:absolute;right:6%;top:50%;transform:translateY(-50%) rotate(8deg);
+    width:2px;height:70%;background:linear-gradient(var(--amber),transparent);
+    opacity:.5;display:none;
+  }
+  @media(min-width:980px){.razor-line{display:block;}}
+
+  section{padding:120px 0;position:relative;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .section-head h2{font-size:clamp(2.4rem,5vw,3.6rem);margin-top:14px;}
+  .section-head p{color:var(--muted);margin-top:16px;}
+
+  /* SERVICES */
+  .services{background:var(--bg-alt);}
+  .service-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+  .service-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px 28px;
+    position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease;
+  }
+  .service-card:hover{transform:translateY(-8px);border-color:var(--amber);}
+  .service-card .icon{width:48px;height:48px;color:var(--amber);margin-bottom:22px;}
+  .service-card h3{font-size:1.5rem;margin-bottom:8px;}
+  .service-card .price{font-family:'Bebas Neue';font-size:2.3rem;color:var(--amber-bright);margin-top:18px;}
+  .service-card .price span{font-size:.9rem;color:var(--muted);font-family:'Poppins';}
+
+  /* ABOUT */
+  .about{display:grid;gap:60px;align-items:center;}
+  @media(min-width:900px){.about{grid-template-columns:1fr 1fr;}}
+  .about-img{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;}
+  .about-img img{width:100%;height:100%;object-fit:cover;}
+  .about-img:before{content:"";position:absolute;inset:0;border:1px solid var(--amber);transform:translate(16px,16px);border-radius:12px;z-index:-1;}
+  .about-text .eyebrow{display:block;margin-bottom:14px;}
+  .about-text h2{font-size:clamp(2.2rem,4.5vw,3.2rem);margin-bottom:22px;}
+  .about-text p{color:var(--muted);margin-bottom:16px;line-height:1.7;}
+  .signature{font-family:'Bebas Neue';font-size:1.6rem;color:var(--amber);margin-top:24px;}
+
+  /* GALLERY */
+  .gallery{background:var(--bg-alt);}
+  .gallery-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);}
+  @media(min-width:700px){.gallery-grid{grid-template-columns:repeat(4,1fr);}}
+  .gallery-grid figure{border-radius:8px;overflow:hidden;aspect-ratio:3/4;position:relative;}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.08);}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .testi-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;}
+  .stars{color:var(--amber);margin-bottom:16px;letter-spacing:3px;}
+  .testi-card p{color:#c9c6c0;line-height:1.7;margin-bottom:22px;font-style:italic;}
+  .testi-author{display:flex;align-items:center;gap:12px;}
+  .testi-author img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+  .testi-author b{font-size:.95rem;}
+  .testi-author span{display:block;color:var(--muted);font-size:.78rem;}
+
+  /* HOURS / LOCATION */
+  .hours{background:var(--bg-alt);}
+  .hours-wrap{display:grid;gap:50px;}
+  @media(min-width:900px){.hours-wrap{grid-template-columns:1fr 1fr;}}
+  .hours-table{width:100%;border-collapse:collapse;}
+  .hours-table td{padding:14px 0;border-bottom:1px solid var(--line);}
+  .hours-table td:last-child{text-align:right;color:var(--amber-bright);font-weight:600;}
+  .map-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;}
+  .map-card h3{font-size:1.6rem;margin-bottom:18px;}
+  .map-card p{color:var(--muted);margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;}
+  .map-card svg{width:20px;height:20px;color:var(--amber);flex-shrink:0;margin-top:3px;}
+
+  /* FINAL CTA */
+  .final-cta{
+    text-align:center;position:relative;
+    background:linear-gradient(180deg, rgba(12,12,14,.85), rgba(12,12,14,.97)),
+      url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
+  }
+  .final-cta h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:18px;}
+  .final-cta p{color:var(--muted);max-width:480px;margin:0 auto 36px;}
+
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);}
+  footer a{color:var(--amber);}
+
+  .whatsapp-float{
+    position:fixed;bottom:22px;right:22px;z-index:90;
+    width:60px;height:60px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);
+    animation:pulse 2.4s infinite;
+  }
+  .whatsapp-float svg{width:30px;height:30px;color:#fff;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+
+  .reveal{opacity:0;transform:translateY(40px);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">CORTE<span>CERTO</span></a>
+      <div class="nav-links" style="display:none;" id="navLinksDesktop">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#horarios">Horários</a>
+      </div>
+      <a class="btn nav-cta" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Corte%20Certo." target="_blank" rel="noopener">Agendar</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicos" class="mlink">Serviços</a>
+  <a href="#sobre" class="mlink">Sobre</a>
+  <a href="#galeria" class="mlink">Galeria</a>
+  <a href="#horarios" class="mlink">Horários</a>
+  <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Corte%20Certo." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+</div>
+
+<section class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow">Barbearia Corte Certo</span>
+    <h1><span class="word">Corte, barba</span><br><span class="word">e estilo no</span><br><span class="word" style="color:var(--amber-bright);">mesmo lugar</span></h1>
+    <p>Tradição e técnica para quem não abre mão de um corte impecável. Ambiente, atendimento e resultado à altura do seu estilo.</p>
+    <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Corte%20Certo." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.73 13.4L3 21l3.72-1.28a8.87 8.87 0 0 0 5.33 1.76 8.94 8.94 0 0 0 7.55-13.16Zm-5.55 13.7a7.4 7.4 0 0 1-3.77-1.03l-.27-.16-2.21.76.72-2.15-.17-.28a7.42 7.42 0 1 1 13.81-3.86 7.4 7.4 0 0 1-7.43 6.72Zm4.06-5.55c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.17-.48.06-.22-.11-.95-.35-1.81-1.12-.67-.6-1.12-1.33-1.25-1.55-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38-.13-.01-.28-.01-.43-.01-.15 0-.39.06-.6.28-.2.22-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.57 2.4 3.8 3.37.53.23.95.37 1.27.47.53.17 1.02.15 1.4.09.43-.06 1.31-.53 1.49-1.05.18-.52.18-.96.13-1.05-.06-.09-.2-.15-.42-.26Z"/></svg>
+      Agendar no WhatsApp
+    </a>
+    <div class="hero-stats">
+      <div><b>+8</b><span>Anos de ofício</span></div>
+      <div><b>4.9</b><span>Avaliação média</span></div>
+      <div><b>+3k</b><span>Cortes entregues</span></div>
+    </div>
+  </div>
+  <div class="razor-line"></div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">O que fazemos</span>
+      <h2 class="reveal">Serviços &amp; Preços</h2>
+      <p>Cada serviço pensado para entregar precisão, conforto e um resultado que dura.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="m8.6 10.4 7-4M8.6 13.6l7 4"/></svg>
+        <h3>Corte</h3>
+        <p style="color:var(--muted);">Corte clássico ou degradê, finalizado na régua.</p>
+        <div class="price">R$35<span>/sessão</span></div>
+      </div>
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c2-6 6-9 8-9s6 3 8 9c-2 3-5 5-8 5s-6-2-8-5Z"/></svg>
+        <h3>Barba</h3>
+        <p style="color:var(--muted);">Modelagem, toalha quente e navalha.</p>
+        <div class="price">R$25<span>/sessão</span></div>
+      </div>
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M4 12h16"/></svg>
+        <h3>Corte + Barba</h3>
+        <p style="color:var(--muted);">O combo completo para fechar o visual.</p>
+        <div class="price">R$50<span>/sessão</span></div>
+      </div>
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <h3>Sobrancelha</h3>
+        <p style="color:var(--muted);">Design e alinhamento na navalha.</p>
+        <div class="price">R$15<span>/sessão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre" style="max-width:1140px;margin-inline:auto;">
+  <div class="container about" style="width:100%;">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop" alt="Barbeiro da Corte Certo trabalhando">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Sobre o barbeiro</span>
+      <h2>Ofício que se aprende com as mãos</h2>
+      <p>Mais de 8 anos dedicados à barbearia clássica, unindo técnica tradicional com as tendências que chegam de fora. Cada cliente sai com um corte pensado pro seu rosto, seu estilo e sua rotina.</p>
+      <p>Aqui o compromisso é simples: pontualidade, capricho e aquele papo bom que só uma barbearia de verdade tem.</p>
+      <div class="signature">— Equipe Corte Certo</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Galeria</span>
+      <h2 class="reveal">Cortes que falam por si</h2>
+    </div>
+    <div class="gallery-grid">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=700&auto=format&fit=crop" alt="Corte 1"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1584316712724-f5d4b188fee2?q=80&w=700&auto=format&fit=crop" alt="Corte 2"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?q=80&w=700&auto=format&fit=crop" alt="Corte 3"></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=700&auto=format&fit=crop" alt="Corte 4"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Depoimentos</span>
+      <h2 class="reveal">Quem passou por aqui aprova</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Melhor barbearia da região, disparado. Saí de lá renovado e o barbeiro entendeu exatamente o que eu queria."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=100&auto=format&fit=crop" alt="Cliente">
+          <div><b>Rafael Nogueira</b><span>Cliente fiel</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Ambiente top, atendimento rápido e o resultado sempre impecável. Virou rotina mensal pra mim."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Cliente">
+          <div><b>Diego Almeida</b><span>Cliente desde 2023</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"A barba ficou show, bem modelada e com aquele acabamento de navalha que faz toda diferença."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="Cliente">
+          <div><b>Bruno Castro</b><span>Cliente recorrente</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="horarios">
+  <div class="container hours-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Horários</span>
+      <h2 style="font-size:2.4rem;margin:14px 0 26px;">Quando te esperamos</h2>
+      <table class="hours-table">
+        <tr><td>Segunda a Sexta</td><td>9h — 20h</td></tr>
+        <tr><td>Sábado</td><td>9h — 20h</td></tr>
+        <tr><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+    </div>
+    <div class="map-card reveal">
+      <h3>Onde estamos</h3>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg> Rua das Tesouras, 120 — Centro</p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg> (00) 00000-0000</p>
+      <a class="btn" style="margin-top:20px;" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Corte%20Certo." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <span class="eyebrow">Bora marcar?</span>
+    <h2 class="reveal">Seu próximo corte<br>começa aqui</h2>
+    <p>Agende em segundos pelo WhatsApp e garanta seu horário.</p>
+    <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Corte%20Certo." target="_blank" rel="noopener">Agendar agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Barbearia Corte Certo &copy; 2026 — Todos os direitos reservados · Site criado por <a href="#">Root Hardware</a>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Corte%20Certo." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.73 13.4L3 21l3.72-1.28a8.87 8.87 0 0 0 5.33 1.76 8.94 8.94 0 0 0 7.55-13.16Zm-5.55 13.7a7.4 7.4 0 0 1-3.77-1.03l-.27-.16-2.21.76.72-2.15-.17-.28a7.42 7.42 0 1 1 13.81-3.86 7.4 7.4 0 0 1-7.43 6.72Zm4.06-5.55c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.17-.48.06-.22-.11-.95-.35-1.81-1.12-.67-.6-1.12-1.33-1.25-1.55-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38-.13-.01-.28-.01-.43-.01-.15 0-.39.06-.6.28-.2.22-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.57 2.4 3.8 3.37.53.23.95.37 1.27.47.53.17 1.02.15 1.4.09.43-.06 1.31-.53 1.49-1.05.18-.52.18-.96.13-1.05-.06-.09-.2-.15-.42-.26Z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Desktop nav links show on wide screens
+  function syncNav(){
+    document.getElementById('navLinksDesktop').style.display = window.innerWidth >= 860 ? 'flex' : 'none';
+  }
+  syncNav(); window.addEventListener('resize', syncNav);
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  document.querySelectorAll('.mlink, .mobile-menu .btn').forEach(el=>{
+    el.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  });
+
+  // Hero word reveal
+  gsap.set('.hero h1 .word', {yPercent:120});
+  gsap.to('.hero h1 .word', {yPercent:0, duration:1, ease:'power4.out', stagger:.12, delay:.2});
+  gsap.from('.hero p, .hero .btn, .hero-stats', {opacity:0, y:24, duration:1, stagger:.15, delay:.8, ease:'power2.out'});
+
+  // Scroll reveals
+  gsap.utils.toArray('.reveal').forEach((el)=>{
+    gsap.fromTo(el, {opacity:0, y:40}, {
+      opacity:1, y:0, duration:.9, ease:'power3.out',
+      scrollTrigger:{trigger:el, start:'top 88%'}
+    });
+  });
+
+  // Stagger grids
+  ['.service-grid .service-card','.testi-grid .testi-card','.gallery-grid figure'].forEach(sel=>{
+    gsap.utils.toArray(sel).forEach((el,i)=>{
+      el.style.transitionDelay = '';
+      gsap.fromTo(el, {opacity:0,y:50}, {
+        opacity:1,y:0,duration:.8,delay:i*0.08,ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 90%'}
+      });
+    });
+  });
+</script>
+</body>
+</html>

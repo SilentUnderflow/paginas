@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Bella Vista | Realce a sua beleza</title>
+<meta name="description" content="Studio Bella Vista — salão de beleza e estética. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf7f6; --bg-alt:#ffffff; --card:#fff;
+    --pink:#d98ba0; --pink-deep:#c06d84; --gold:#c9a24b;
+    --text:#3b2f30; --muted:#8a7678; --line:#f0dede;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'Playfair Display',serif;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:min(1140px,92%);margin-inline:auto;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+    color:#fff;font-weight:600;padding:16px 34px;border-radius:30px;
+    font-size:.92rem;letter-spacing:.3px;
+    box-shadow:0 14px 30px -10px rgba(192,109,132,.45);
+    border:none;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px -10px rgba(192,109,132,.6);}
+  .btn svg{width:19px;height:19px;}
+  .btn-outline{background:transparent;border:1.5px solid var(--pink-deep);color:var(--pink-deep);box-shadow:none;}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:.72rem;font-weight:600;}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 0;transition:background .35s ease, box-shadow .35s ease, padding .35s ease;}
+  header.scrolled{background:rgba(253,247,246,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px -18px rgba(0,0,0,.2);padding:14px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--pink-deep);}
+  .nav-links{display:none;gap:32px;font-size:.88rem;font-weight:500;}
+  @media(min-width:900px){.nav-links{display:flex;}}
+  .nav-links a{opacity:.8;}
+  .nav-cta{display:none;}
+  @media(min-width:900px){.nav-cta{display:inline-flex;padding:11px 22px;font-size:.78rem;}}
+  .burger{display:flex;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:26px;height:2px;background:var(--pink-deep);}
+  @media(min-width:900px){.burger{display:none;}}
+  .mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;font-size:1.5rem;font-family:'Playfair Display';transform:translateY(-100%);transition:transform .4s ease;}
+  .mobile-menu.open{transform:translateY(0);}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative;
+    background:linear-gradient(120deg, rgba(253,247,246,.97) 40%, rgba(253,247,246,.55)),
+      url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1600&auto=format&fit=crop') right/cover;
+  }
+  .hero-content{position:relative;z-index:2;max-width:580px;}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.08;margin:18px 0 22px;color:#2c2325;}
+  .hero h1 em{font-style:italic;color:var(--pink-deep);}
+  .hero h1 .word{display:inline-block;overflow:hidden;}
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:440px;margin-bottom:34px;line-height:1.7;}
+  .hero-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
+  .petal{position:absolute;width:14px;height:14px;background:var(--pink);border-radius:60% 40% 55% 45%;opacity:.5;}
+
+  section{padding:120px 0;position:relative;}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 64px;}
+  .section-head h2{font-size:clamp(2.2rem,5vw,3.2rem);margin-top:12px;color:#2c2325;}
+  .section-head p{color:var(--muted);margin-top:14px;}
+
+  .services{background:var(--bg-alt);}
+  .service-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .service-card{background:#fdf9f8;border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:transform .35s ease, box-shadow .35s ease;}
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -22px rgba(192,109,132,.4);}
+  .service-card .icon{width:40px;height:40px;color:var(--pink-deep);margin-bottom:18px;}
+  .service-card h3{font-size:1.25rem;margin-bottom:6px;}
+  .service-card .price{font-family:'Playfair Display';font-size:1.8rem;color:var(--pink-deep);margin-top:14px;}
+
+  .packages{background:var(--bg);}
+  .pkg-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .pkg-card{background:#fff;border-radius:18px;padding:36px 30px;text-align:center;position:relative;border:1px solid var(--line);}
+  .pkg-card.featured{background:linear-gradient(160deg, var(--pink-deep), var(--pink));color:#fff;transform:scale(1.04);box-shadow:0 30px 50px -24px rgba(192,109,132,.55);}
+  .pkg-card.featured .eyebrow{color:#ffe8ee;}
+  .pkg-card h3{font-size:1.4rem;margin:10px 0;}
+  .pkg-card .price{font-family:'Playfair Display';font-size:2.3rem;margin:12px 0;}
+  .pkg-card ul{list-style:none;text-align:left;margin:18px 0 26px;color:inherit;opacity:.9;font-size:.92rem;}
+  .pkg-card ul li{padding:7px 0;display:flex;gap:8px;align-items:center;}
+  .pkg-card ul li svg{width:16px;height:16px;flex-shrink:0;}
+
+  .before-after{background:var(--bg-alt);}
+  .ba-grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr);}
+  @media(min-width:760px){.ba-grid{grid-template-columns:repeat(4,1fr);}}
+  .ba-grid figure{border-radius:14px;overflow:hidden;aspect-ratio:3/4;position:relative;}
+  .ba-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .ba-grid figure:hover img{transform:scale(1.08);}
+  .ba-grid figcaption{position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:.78rem;text-align:center;}
+
+  .testi-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));}
+  .testi-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;}
+  .stars{color:var(--gold);margin-bottom:14px;letter-spacing:3px;}
+  .testi-card p{color:#5c4d4f;line-height:1.7;margin-bottom:20px;font-style:italic;}
+  .testi-author{display:flex;align-items:center;gap:12px;}
+  .testi-author img{width:42px;height:42px;border-radius:50%;object-fit:cover;}
+  .testi-author span{display:block;color:var(--muted);font-size:.76rem;}
+
+  .hours{background:var(--bg);}
+  .hours-wrap{display:grid;gap:50px;}
+  @media(min-width:900px){.hours-wrap{grid-template-columns:1fr 1fr;}}
+  .hours-table{width:100%;border-collapse:collapse;}
+  .hours-table td{padding:14px 0;border-bottom:1px solid var(--line);}
+  .hours-table td:last-child{text-align:right;color:var(--pink-deep);font-weight:600;}
+  .map-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px;}
+  .map-card h3{font-size:1.5rem;margin-bottom:18px;}
+  .map-card p{color:var(--muted);margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;}
+  .map-card svg{width:19px;height:19px;color:var(--pink-deep);flex-shrink:0;margin-top:3px;}
+
+  .final-cta{text-align:center;background:linear-gradient(135deg, var(--pink-deep), var(--pink));color:#fff;}
+  .final-cta .eyebrow{color:#ffe3eb;}
+  .final-cta h2{font-size:clamp(2.2rem,5.5vw,3.6rem);margin-bottom:16px;color:#fff;}
+  .final-cta p{color:#ffe9ef;max-width:460px;margin:0 auto 34px;}
+  .final-cta .btn{background:#fff;color:var(--pink-deep);}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);background:var(--bg-alt);}
+  footer a{color:var(--pink-deep);}
+
+  .whatsapp-float{position:fixed;bottom:22px;right:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);animation:pulse 2.4s infinite;}
+  .whatsapp-float svg{width:28px;height:28px;color:#fff;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+  .reveal{opacity:0;transform:translateY(40px);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Bella Vista</a>
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#pacotes">Pacotes</a>
+        <a href="#galeria">Resultados</a>
+        <a href="#horarios">Horários</a>
+      </div>
+      <a class="btn nav-cta" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bella%20Vista." target="_blank" rel="noopener">Agendar</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicos" class="mlink">Serviços</a>
+  <a href="#pacotes" class="mlink">Pacotes</a>
+  <a href="#galeria" class="mlink">Resultados</a>
+  <a href="#horarios" class="mlink">Horários</a>
+  <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bella%20Vista." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+</div>
+
+<section class="hero">
+  <div class="hero-petals" id="petals"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">Studio Bella Vista</span>
+    <h1><span class="word">Realce a</span><br><span class="word">sua <em>beleza</em></span></h1>
+    <p>Cuidado, técnica e carinho em cada atendimento. Seu momento de transformação começa aqui.</p>
+    <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bella%20Vista." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.73 13.4L3 21l3.72-1.28a8.87 8.87 0 0 0 5.33 1.76 8.94 8.94 0 0 0 7.55-13.16Zm-5.55 13.7a7.4 7.4 0 0 1-3.77-1.03l-.27-.16-2.21.76.72-2.15-.17-.28a7.42 7.42 0 1 1 13.81-3.86 7.4 7.4 0 0 1-7.43 6.72Z"/></svg>
+      Agendar horário
+    </a>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Nossos serviços</span>
+      <h2 class="reveal">Tratamentos &amp; Preços</h2>
+      <p>Da escova ao design de sobrancelha, tudo com produtos de qualidade e mão de obra especializada.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Z"/></svg><h3>Escova</h3><div class="price">R$45</div></div>
+      <div class="service-card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3>Coloração</h3><div class="price">R$120</div></div>
+      <div class="service-card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 21V9a5 5 0 0 1 10 0v12"/></svg><h3>Manicure</h3><div class="price">R$35</div></div>
+      <div class="service-card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M4 12a8 8 0 0 1 16 0"/></svg><h3>Pedicure</h3><div class="price">R$40</div></div>
+      <div class="service-card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M8 7v10M16 7v10"/></svg><h3>Design de sobrancelha</h3><div class="price">R$30</div></div>
+      <div class="service-card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><h3>Limpeza de pele</h3><div class="price">R$90</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="pacotes">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pacotes promocionais</span>
+      <h2 class="reveal">Mais cuidado, melhor preço</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card reveal">
+        <span class="eyebrow" style="color:var(--pink-deep);">Essencial</span>
+        <h3>Dia de Noiva Light</h3>
+        <div class="price">R$180</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Escova + Manicure</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Design de sobrancelha</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Welcome drink</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/5500000000000?text=Quero%20o%20pacote%20Essencial%20do%20Bella%20Vista" target="_blank" rel="noopener">Escolher</a>
+      </div>
+      <div class="pkg-card featured reveal">
+        <span class="eyebrow">Mais popular</span>
+        <h3>Renove-se</h3>
+        <div class="price">R$295</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Coloração + Escova</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Manicure + Pedicure</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Limpeza de pele</li>
+        </ul>
+        <a class="btn" style="background:#fff;color:var(--pink-deep);" href="https://wa.me/5500000000000?text=Quero%20o%20pacote%20Renove-se%20do%20Bella%20Vista" target="_blank" rel="noopener">Escolher</a>
+      </div>
+      <div class="pkg-card reveal">
+        <span class="eyebrow" style="color:var(--pink-deep);">Completo</span>
+        <h3>Bella Vista Day</h3>
+        <div class="price">R$390</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Todos os serviços</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Prioridade no agendamento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Brinde especial</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/5500000000000?text=Quero%20o%20pacote%20Bella%20Vista%20Day" target="_blank" rel="noopener">Escolher</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="before-after" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Antes e depois</span>
+      <h2 class="reveal">Transformações reais</h2>
+    </div>
+    <div class="ba-grid">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=600&auto=format&fit=crop" alt="Resultado 1"><figcaption>Coloração</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=600&auto=format&fit=crop" alt="Resultado 2"><figcaption>Escova</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=600&auto=format&fit=crop" alt="Resultado 3"><figcaption>Design de sobrancelha</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=600&auto=format&fit=crop" alt="Resultado 4"><figcaption>Unhas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Depoimentos</span>
+      <h2 class="reveal">Clientes apaixonadas</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"Saí de lá outra pessoa! Atendimento impecável e a coloração ficou maravilhosa."</p><div class="testi-author"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop"><div><b>Juliana Prado</b><span>Cliente fiel</span></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"O pacote Renove-se vale cada centavo. Equipe super atenciosa do início ao fim."</p><div class="testi-author"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop"><div><b>Camila Duarte</b><span>Cliente desde 2024</span></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p>"Minhas unhas nunca ficaram tão bem feitas. Virei cliente fixa do Bella Vista."</p><div class="testi-author"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=100&auto=format&fit=crop"><div><b>Patrícia Lima</b><span>Cliente recorrente</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="horarios">
+  <div class="container hours-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Horários</span>
+      <h2 style="font-size:2.2rem;margin:14px 0 26px;color:#2c2325;">Quando te esperamos</h2>
+      <table class="hours-table">
+        <tr><td>Terça a Sexta</td><td>9h — 19h</td></tr>
+        <tr><td>Sábado</td><td>9h — 19h</td></tr>
+        <tr><td>Domingo e Segunda</td><td>Fechado</td></tr>
+      </table>
+    </div>
+    <div class="map-card reveal">
+      <h3>Onde estamos</h3>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg> Av. das Flores, 480 — Jardim Primavera</p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg> (00) 00000-0000</p>
+      <a class="btn" style="margin-top:20px;" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bella%20Vista." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <span class="eyebrow">Bora agendar?</span>
+    <h2 class="reveal">Sua beleza merece<br>esse cuidado</h2>
+    <p>Fale com a gente agora mesmo pelo WhatsApp e garanta seu horário.</p>
+    <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bella%20Vista." target="_blank" rel="noopener">Agendar agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Studio Bella Vista &copy; 2026 — Todos os direitos reservados · Site criado por <a href="#">Root Hardware</a></div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Bella%20Vista." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.73 13.4L3 21l3.72-1.28a8.87 8.87 0 0 0 5.33 1.76 8.94 8.94 0 0 0 7.55-13.16Z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  document.querySelectorAll('.mlink, .mobile-menu .btn').forEach(el=> el.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+  gsap.set('.hero h1 .word', {yPercent:120});
+  gsap.to('.hero h1 .word', {yPercent:0, duration:1, ease:'power4.out', stagger:.14, delay:.2});
+  gsap.from('.hero p, .hero .btn', {opacity:0, y:24, duration:1, stagger:.15, delay:.8, ease:'power2.out'});
+
+  gsap.utils.toArray('.reveal').forEach((el)=>{
+    gsap.fromTo(el, {opacity:0, y:40}, {opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+  });
+  ['.service-grid .service-card','.pkg-grid .pkg-card','.testi-grid .testi-card','.ba-grid figure'].forEach(sel=>{
+    gsap.utils.toArray(sel).forEach((el,i)=>{
+      gsap.fromTo(el, {opacity:0,y:50}, {opacity:1,y:0,duration:.8,delay:i*0.08,ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%'}});
+    });
+  });
+
+  // floating petals
+  const petalHost = document.getElementById('petals');
+  for(let i=0;i<14;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.style.left = Math.random()*100+'%';
+    p.style.top = Math.random()*100+'%';
+    p.style.opacity = .2 + Math.random()*.4;
+    petalHost.appendChild(p);
+    gsap.to(p, {
+      y: '+=' + (40 + Math.random()*60),
+      x: '+=' + (Math.random()*40-20),
+      rotation: Math.random()*360,
+      duration: 6 + Math.random()*6,
+      repeat:-1, yoyo:true, ease:'sine.inOut'
+    });
+  }
+</script>
+</body>
+</html>
